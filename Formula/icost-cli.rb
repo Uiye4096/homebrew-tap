@@ -1,8 +1,8 @@
 class IcostCli < Formula
-  desc "Local iCost 4.7.x ledger CLI with read-only queries and controlled writes"
+  desc "Local iCost 4.7.x / 4.8.x ledger CLI with read-only queries and controlled writes"
   homepage "https://github.com/Uiye4096/icost-cli"
-  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.0.8.tar.gz"
-  sha256 "90b51be75aeadcfa1b0ec9cb535f8c92e5f7d0c80abb90ec04b6747fba91426f"
+  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "4bdff25273aee58c95ea868dc2536f118e8b49cb0c5da7a79c9087d47abe7669"
   # MITNC-1.0 (MIT + No Claude) is not a standard SPDX identifier.
   license :cannot_represent
 
@@ -14,8 +14,8 @@ class IcostCli < Formula
   resource "icost-realm-writer" do
     on_macos do
       on_arm do
-        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.0.8/icost-realm-writer-macos-arm64"
-        sha256 "11584df5dd30857db1e52ec54c770ce3db29049203851ed07b5c37127d761cfe"
+        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.1.0/icost-realm-writer-macos-arm64"
+        sha256 "f9f0069feffd23bccec79775fef0772c35fe33895a7135aa0a68264f42d8d28f"
       end
     end
   end
@@ -46,12 +46,17 @@ class IcostCli < Formula
 
   def caveats
     <<~EOS
-      icost-cli requires macOS on Apple Silicon and the iCost app 4.7.x
-      (Realm schema 25101000101). Newer iCost versions are allowed read-only
-      when the schema still matches; write commands require 4.7.x or
+      icost-cli requires macOS on Apple Silicon and the iCost app 4.7.x or 4.8.x
+      (Realm schema 25101000101 or 26081900101). Other iCost versions are allowed
+      read-only when the schema matches; write commands require 4.7.x / 4.8.x or
       ICOST_ALLOW_UNTESTED_APP_VERSION=1. Verify the setup with:
         icost doctor --json
-      If your iCost version or schema is not supported yet, report it at
+      Check for a newer release with:
+        icost update --check --json
+      or upgrade through Homebrew with:
+        brew update && brew upgrade Uiye4096/tap/icost-cli
+      If your iCost version or schema is not supported yet, run icost update
+      first; if already on the latest version, report it at
       https://github.com/Uiye4096/icost-cli/issues with your iCost version
       and the icost doctor --json output.
     EOS
@@ -59,6 +64,7 @@ class IcostCli < Formula
 
   test do
     assert_match "Local iCost queries", shell_output("#{bin}/icost --help")
+    assert_match "update", shell_output("#{bin}/icost --help")
     assert_predicate libexec/"bin/icost-realm-writer", :executable?
     system formula_opt_bin("node")/"node", "-e",
            "require('#{libexec}/node_modules/realm'); process.exit(0)"
