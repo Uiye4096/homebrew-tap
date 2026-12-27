@@ -36,8 +36,10 @@ class IcostCli < Formula
     end
     chmod 0755, libexec/"bin/icost-realm-writer"
 
+    node_bin = formula_opt_bin("node")
+    python_bin = formula_opt_libexec("python@3.13")/"bin"
     env = {
-      PATH: "#{formula_opt_bin("node")}:#{formula_opt_bin("python@3.13")}:$PATH",
+      PATH: "#{node_bin}:#{python_bin}:$PATH",
     }
     (bin/"icost").write_env_script libexec/"bin/icost", env
   end
@@ -55,5 +57,11 @@ class IcostCli < Formula
     assert_predicate libexec/"bin/icost-realm-writer", :executable?
     system formula_opt_bin("node")/"node", "-e",
            "require('#{libexec}/node_modules/realm'); process.exit(0)"
+
+    # The wrapper must find its own Python 3.13 and Node even from a minimal PATH.
+    doctor = shell_output("env -i HOME=#{Dir.home} PATH=/usr/bin:/bin:/usr/sbin:/sbin " \
+                          "#{bin}/icost doctor --json || true")
+    assert_match '"apiVersion": 2', doctor
+    refute_match "file_digest", doctor
   end
 end
