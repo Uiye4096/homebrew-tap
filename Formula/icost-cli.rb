@@ -1,8 +1,8 @@
 class IcostCli < Formula
-  desc "Local iCost 4.7.0 ledger CLI with read-only queries and controlled writes"
+  desc "Local iCost 4.7.x ledger CLI with read-only queries and controlled writes"
   homepage "https://github.com/Uiye4096/icost-cli"
-  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.0.7.tar.gz"
-  sha256 "eca7af4c84255f7295fc60cb14fd0c522f26858f827e6f11bcedf4ec4ec043a3"
+  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.0.8.tar.gz"
+  sha256 "90b51be75aeadcfa1b0ec9cb535f8c92e5f7d0c80abb90ec04b6747fba91426f"
   # MITNC-1.0 (MIT + No Claude) is not a standard SPDX identifier.
   license :cannot_represent
 
@@ -14,7 +14,7 @@ class IcostCli < Formula
   resource "icost-realm-writer" do
     on_macos do
       on_arm do
-        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.0.7/icost-realm-writer-macos-arm64"
+        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.0.8/icost-realm-writer-macos-arm64"
         sha256 "11584df5dd30857db1e52ec54c770ce3db29049203851ed07b5c37127d761cfe"
       end
     end
@@ -46,9 +46,14 @@ class IcostCli < Formula
 
   def caveats
     <<~EOS
-      icost-cli requires macOS on Apple Silicon and the iCost app 4.7.0
-      (Realm schema 25101000101). Verify the setup with:
+      icost-cli requires macOS on Apple Silicon and the iCost app 4.7.x
+      (Realm schema 25101000101). Newer iCost versions are allowed read-only
+      when the schema still matches; write commands require 4.7.x or
+      ICOST_ALLOW_UNTESTED_APP_VERSION=1. Verify the setup with:
         icost doctor --json
+      If your iCost version or schema is not supported yet, report it at
+      https://github.com/Uiye4096/icost-cli/issues with your iCost version
+      and the icost doctor --json output.
     EOS
   end
 
