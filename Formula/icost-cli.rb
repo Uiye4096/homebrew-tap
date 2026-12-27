@@ -53,6 +53,7 @@ class IcostCli < Formula
   test do
     assert_match "Local iCost queries", shell_output("#{bin}/icost --help")
     assert_predicate libexec/"bin/icost-realm-writer", :executable?
-    system formula_opt_bin("node")/"node", "-e", "require('#{libexec}/node_modules/realm')"
+    system formula_opt_bin("node")/"node", "-e",
+           "require('#{libexec}/node_modules/realm'); process.exit(0)"
   end
 end
