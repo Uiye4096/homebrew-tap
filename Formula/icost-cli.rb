@@ -2,7 +2,7 @@ class IcostCli < Formula
   desc "Local iCost 4.7.x / 4.8.x ledger CLI with read-only queries and controlled writes"
   homepage "https://github.com/Uiye4096/icost-cli"
   url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "4bdff25273aee58c95ea868dc2536f118e8b49cb0c5da7a79c9087d47abe7669"
+  sha256 "397a9c52a5b6c203d83ab225c54fb77139341d70df71fd8c4a7cf0d20510c5bf"
   # MITNC-1.0 (MIT + No Claude) is not a standard SPDX identifier.
   license :cannot_represent
 
