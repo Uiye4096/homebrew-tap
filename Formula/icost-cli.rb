@@ -2,7 +2,7 @@ class IcostCli < Formula
   desc "Local iCost 4.7.x / 4.8.x ledger CLI with read-only queries and controlled writes"
   homepage "https://github.com/Uiye4096/icost-cli"
   url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "bc04167ce5c7d6dcb2b8b5dde1b6d22b49d3c89a55a7f1337b0d986046fd0e32"
+  sha256 "c4f8d08c495fa91d909a8b2466b7bc9c4950032e9674258cceec424f0f7c168a"
   # MITNC-1.0 (MIT + No Claude) is not a standard SPDX identifier.
   license :cannot_represent
 
@@ -29,6 +29,17 @@ class IcostCli < Formula
 
     cd libexec do
       system "npm", "ci", "--omit=dev", "--no-audit", "--no-fund"
+      realm_node = libexec/"node_modules/realm/prebuilds/node/realm.node"
+      unless realm_node.exist?
+        # prebuild-install fetches the native Realm binary from GitHub Releases;
+        # retry transient network or rate-limit failures before giving up.
+        3.times do |attempt|
+          sleep(2 * (attempt + 1)) if attempt.positive?
+          system "npm", "rebuild", "realm", "--foreground-scripts"
+          break if realm_node.exist?
+        end
+      end
+      odie "Realm native module was not installed; check network access and retry" unless realm_node.exist?
     end
 
     resource("icost-realm-writer").stage do
