@@ -1,8 +1,8 @@
 class IcostCli < Formula
   desc "Local iCost 4.7.0 ledger CLI with read-only queries and controlled writes"
   homepage "https://github.com/Uiye4096/icost-cli"
-  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.0.6.tar.gz"
-  sha256 "8722eadc9d20ef281f1783b56ce1767490a7c8f83b4303a6e3665d4e89940415"
+  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.0.7.tar.gz"
+  sha256 "eca7af4c84255f7295fc60cb14fd0c522f26858f827e6f11bcedf4ec4ec043a3"
   # MITNC-1.0 (MIT + No Claude) is not a standard SPDX identifier.
   license :cannot_represent
 
@@ -14,7 +14,7 @@ class IcostCli < Formula
   resource "icost-realm-writer" do
     on_macos do
       on_arm do
-        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.0.6/icost-realm-writer-macos-arm64"
+        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.0.7/icost-realm-writer-macos-arm64"
         sha256 "11584df5dd30857db1e52ec54c770ce3db29049203851ed07b5c37127d761cfe"
       end
     end
