@@ -15,6 +15,9 @@ read-back verification. Source and documentation live in
 brew install Uiye4096/tap/icost-cli
 ```
 
+On Homebrew versions that require explicit trust for third-party taps, confirm
+the trust prompt or run `brew trust Uiye4096/tap` first.
+
 ### Requirements
 
 - macOS on Apple Silicon (`arm64`)

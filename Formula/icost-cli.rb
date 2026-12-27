@@ -39,7 +39,7 @@ class IcostCli < Formula
     env = {
       PATH: "#{formula_opt_bin("node")}:#{formula_opt_bin("python@3.13")}:$PATH",
     }
-    bin.write_env_script libexec/"bin/icost", env
+    (bin/"icost").write_env_script libexec/"bin/icost", env
   end
 
   def caveats
