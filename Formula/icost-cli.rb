@@ -1,8 +1,8 @@
 class IcostCli < Formula
   desc "Local iCost 4.7.x / 4.8.x ledger CLI with read-only queries and controlled writes"
   homepage "https://github.com/Uiye4096/icost-cli"
-  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.2.3.tar.gz"
-  sha256 "15a0aeebb911bb40f93f5770a87e3245c6ca8d9f9bbdddeecabb177a6d3466be"
+  url "https://github.com/Uiye4096/icost-cli/archive/refs/tags/v1.2.4.tar.gz"
+  sha256 "1d7dd82ac61fbf1f9dce4f3dca83549fa90f9bf07b98293278f55f97a1e6006b"
   # MITNC-1.0 (MIT + No Claude) is not a standard SPDX identifier.
   license :cannot_represent
 
@@ -14,7 +14,7 @@ class IcostCli < Formula
   resource "icost-realm-writer" do
     on_macos do
       on_arm do
-        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.2.3/icost-realm-writer-macos-arm64"
+        url "https://github.com/Uiye4096/icost-cli/releases/download/v1.2.4/icost-realm-writer-macos-arm64"
         sha256 "f9f0069feffd23bccec79775fef0772c35fe33895a7135aa0a68264f42d8d28f"
       end
     end
@@ -77,6 +77,7 @@ class IcostCli < Formula
     assert_match "Local iCost queries", shell_output("#{bin}/icost --help")
     assert_match "update", shell_output("#{bin}/icost --help")
     assert_match "backups", shell_output("#{bin}/icost --help")
+    assert_match "--embed-request-id", shell_output("#{bin}/icost record add --help")
     assert_predicate libexec/"bin/icost-realm-writer", :executable?
     system formula_opt_bin("node")/"node", "-e",
            "require('#{libexec}/node_modules/realm'); process.exit(0)"
